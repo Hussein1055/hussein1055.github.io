@@ -1,0 +1,56 @@
+# Builds the resume PDF from resume/resume.tex and publishes the site to GitHub Pages
+# on every push to main. Repo setting needed once: Settings > Pages > Source = "GitHub Actions".
+name: Build and deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Stop if a phone number slipped into the public resume
+        run: |
+          if grep -nE 'tel:|[0-9]{3}[-. )]+[0-9]{3}[-. ][0-9]{4}' resume/resume.tex; then
+            echo "::error file=resume/resume.tex::Phone number found. Run sync_resume.ps1 again before pushing."
+            exit 1
+          fi
+
+      - name: Compile resume
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: resume.tex
+          working_directory: resume
+
+      - name: Assemble site
+        run: |
+          mkdir _site
+          cp -r index.html 404.html css fonts img archcheck _site/
+          cp resume/resume.pdf _site/Hussein_Aldegeily_Resume.pdf
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
