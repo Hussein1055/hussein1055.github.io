@@ -1,0 +1,92 @@
+% Web copy of Resume_Master_1page.tex: phone number and internal notes removed.
+% Regenerate with sync_resume.ps1; do not edit by hand.
+\documentclass[10pt]{article}
+\usepackage[top=0.55in, bottom=0.2in, left=0.2in, right=0.2in]{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{textcomp}
+\titlespacing*{\section}{0pt}{4pt}{2pt}
+\setlength{\parskip}{1pt}
+\setlength{\parindent}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\topskip}{0pt}
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\begin{document}
+
+\begin{center}
+    {\Large \textbf{Hussein Aldegeily}}\\[-2pt]
+    Computer \& Electrical Engineering Student (Dual B.S.), University of Michigan-Dearborn\\[-4pt]
+    Livonia, MI \textbullet{} \href{mailto:husseinaldegeily@gmail.com}{husseinaldegeily@gmail.com} \textbullet{}
+    \href{https://linkedin.com/in/hussein-aldegeily}{linkedin.com/in/hussein-aldegeily} \textbullet{}
+    \href{https://github.com/Hussein1055}{github.com/Hussein1055}
+\end{center}
+
+
+\vspace{1pt}
+\noindent\rule{\linewidth}{0.8pt}
+\vspace{1pt}
+
+\section*{Education}
+{\large\textbf{University of Michigan-Dearborn}} \hfill Dearborn, MI\\
+Bachelor of Science in Computer and Electrical Engineering (Dual), Minor in Artificial Intelligence \hfill \textit{Aug 2023 – May 2027}\\
+\textbf{GPA: 3.62/4.0} \textbullet{} James B. Angell Scholar \textbullet{} University Honors (4 terms) \textbullet{} MI Achievement Scholarship\\
+\textbf{Coursework:} Electronic Circuits, Control Systems, Embedded Systems (ARM/RTOS), Computer Architecture, VLSI, DSP, AI
+
+\section*{Experience}
+
+{\large\textbf{SpaceX}} \textit{-- Launch Pad High Power Team} \hfill Cape Canaveral, FL (LC-39A \& SLC-37)\\
+\textbf{Electrical Engineering Intern} \hfill \textit{June 2026 -- August 2026}
+\begin{itemize}[nosep, leftmargin=12pt, topsep=0pt, parsep=0pt, itemsep=0pt]
+\item Designed and procured hardware for redundant 125 VDC switchgear control power at the Megapack site; wrote its outage ops
+\item Owned redundant power for the LC-39A methane COMM boxes after a late design change: worked out conduit and wire routing with no dedicated raceway, specified material, wrote field ops, and supported electricians through install
+\item Designed underground conduit for the SLC-37 Powerhub IBAY feeding critical UPS systems; challenged requirements to cut runs
+\item Rebuilt the LC-39A high-power schematic set from verified as-builts and assetized every breaker for the pad's LOTO program
+\item Worked with a vendor on cable protection for the winch VFD cabinets; helped close out redundancy ops and lights-out tests
+\end{itemize}
+
+{\large\textbf{Magna Electronics}} \textit{-- Global Tier-1 Automotive Supplier} \hfill Southfield, MI\\
+\textbf{Software Validation Engineering Intern} \hfill \textit{September 2025 -- Present}
+\begin{itemize}[nosep, leftmargin=12pt, topsep=0pt, parsep=0pt, itemsep=0pt]
+\item Developing a Python/PyQt test-automation app that drives bench instruments (PyVISA/SCPI) and the camera ECU (CAN/UDS), built to cut a validation run from hours to minutes
+\item Building an image-quality pipeline: MTF50, SNR, and black level from camera frames with OpenCV, results in a SQL database
+\item Validated DMS/OMS camera hardware: sensor characterization, serializer link margin, PMIC sequencing, IR-LED eye safety
+\item Ran slanted-edge MTF and boresight checks in Imatest over $-$40 to +105\textdegree C; flashed firmware and debugged HW/SW integration
+\item Wrote test procedures and validation reports with the firmware and systems teams; worked on a DMS3 IR wire harness
+\end{itemize}
+
+{\large\textbf{Peter Basso Associates}} \textit{-- MEP Consulting Engineering Firm} \hfill Troy, MI\\
+\textbf{Electrical Engineering Intern} \hfill \textit{May 2025 -- August 2025}
+\begin{itemize}[nosep, leftmargin=12pt, topsep=0pt, parsep=0pt, itemsep=0pt]
+\item Designed power, lighting, and life-safety systems in Revit for healthcare and K-12 projects; ran NEC and SKM arc-flash studies
+\end{itemize}
+
+{\large\textbf{DOTEC Engineering}} \textit{-- Electrical Infrastructure Design Firm} \hfill St Charles, MO\\
+\textbf{Electrical Engineering Intern} \hfill \textit{June 2024 -- August 2024}
+\begin{itemize}[nosep, leftmargin=12pt, topsep=0pt, parsep=0pt, itemsep=0pt]
+\item Sized feeders, conduit, and grounding per NEC and laid out MCC, VFD, and generator/ATS circuits for municipal pump stations
+\end{itemize}
+
+{\large\textbf{University of Michigan-Dearborn}} \hfill Dearborn, MI\\
+\textbf{Supplemental Instruction Leader \& Electronics Foundation Chapter President} \hfill\textit{2025 – Present}
+\begin{itemize}[nosep, leftmargin=12pt, topsep=0pt, parsep=0pt, itemsep=0pt]
+\item Lead peer workshops in Computer Architecture and Circuit Analysis: logic design, microcontroller systems, and debugging
+\item Founding president of the UM-Dearborn Electronics Foundation chapter: building the executive board and recruiting members
+\end{itemize}
+
+\section*{Projects}
+\textbf{AI Robotaxi (Senior Design, team of 4, in progress)} – Architected a three-processor robotaxi (TM4C123G safety controller, Raspberry Pi 5 on ROS 2 Jazzy, ESP32-C3 Wi-Fi node) on CAN, with the microcontroller holding final say over speed, steering, and obstacle stops. Brought up the CAN bus (0 errors over 117+ frame pairs) and the closed-loop I2C motor driver; validated Nav2 in Gazebo.\\[2pt]
+\textbf{Li-Ion Battery Management System (TI TM4C123G, team of 2)} – Designed the protection logic and all hardware for a two-board 18650 BMS: INA219 sensing over I2C, MOSFET load switch, and the CAN link (SN65HVD230) and its protocol. Thermal FSM trips above 45\textdegree C and recloses below 40\textdegree C; measured \textpm 50 mV accuracy, 0\% corruption over 1,000 CAN frames, and SoC within \textpm 5\%.\\[2pt]
+\textbf{8-Bit Processor on Artix-7 FPGA (VHDL)} – Wrote the top level, a self-checking testbench, and a one-command Vivado Tcl flow; fixed register-file, ALU-decode, and latch bugs in the provided RTL until it matched the reference.
+
+\section*{Technical Skills}
+\textbf{Power:} AutoCAD, Revit, SKM PowerTools, AGi32, NEC, one-lines, short-circuit, arc flash, UPS, switchgear, VFDs, MCCs\\
+\textbf{Software \& Test Automation:} Python (PyQt, PyVISA, OpenCV, NumPy, pytest), C, C++, SQL, Git, CI, Linux, MATLAB\\
+\textbf{Embedded \& Robotics:} ARM Cortex-M4F (TM4C123G), \textmu C/OS-II RTOS, UART, I2C, SPI, CAN, UDS; ROS 2, Nav2, Gazebo\\
+\textbf{FPGA \& Circuits:} Verilog, VHDL, Xilinx Vivado, Intel Quartus, testbenches; Altium, Cadence OrCAD/Allegro, LTspice, PSpice\\
+\textbf{Lab \& Debug:} Oscilloscopes, current probes, logic/CAN analyzers, electronic loads, thermal chambers, Imatest, soldering
+\end{document}
