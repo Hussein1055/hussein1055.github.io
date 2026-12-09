@@ -1,0 +1,10 @@
+resume/*.aux
+resume/*.log
+resume/*.out
+resume/*.fls
+resume/*.fdb_latexmk
+resume/*.pdf
+_site/
+_og/
+.DS_Store
+Thumbs.db
